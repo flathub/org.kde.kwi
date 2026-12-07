@@ -46,13 +46,13 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1.tar.gz",
-                    "sha256": "333dfce97641ef9b536bb9e08907ad86abaaada50e8f7417b70d9284adef37aa"
+                    "url": "https://release.files.ghostty.org/libghostty-vt/1.0.2/libghostty-vt-1.0.2.tar.gz",
+                    "sha256": "1dcafa8a3357f3a6bbf4f2696e61de611400c5469518716793dfffd35f008b3e"
                 },
                 {
                     "type": "archive",
-                    "url": "https://release.files.ghostty.org/libghostty-vt/1.0.1/libghostty-vt-1.0.1-deps.tar.gz",
-                    "sha256": "91a4e10960a52bf5bf4b15aa2a2cddaff8a89d6cd903d3055bda4fd17de3356d",
+                    "url": "https://release.files.ghostty.org/libghostty-vt/1.0.2/libghostty-vt-1.0.2-deps.tar.gz",
+                    "sha256": "c56156dbea82fdf71f13bf0d704cdf4393b6a04208d7f9691e0d7f60c7f9ca4d",
                     "dest": "zig-packages"
                 },
                 {
@@ -69,8 +69,8 @@
                 },
                 {
                     "type": "archive",
-                    "url": "https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz",
-                    "sha256": "1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026",
+                    "url": "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz",
+                    "sha256": "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a",
                     "dest": "zig",
                     "only-arches": [
                         "x86_64"
@@ -78,13 +78,32 @@
                 },
                 {
                     "type": "archive",
-                    "url": "https://ziglang.org/download/0.17.0/zig-aarch64-linux-0.17.0.tar.xz",
-                    "sha256": "9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8",
+                    "url": "https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz",
+                    "sha256": "a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795",
                     "dest": "zig",
                     "only-arches": [
                         "aarch64"
                     ]
                 }
+            ]
+        },
+        {
+            "name": "extra-cmake-modules",
+            "buildsystem": "cmake-ninja",
+            "builddir": true,
+            "config-opts": [
+                "-DBUILD_DOC=OFF",
+                "-DBUILD_TESTING=OFF"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://invent.kde.org/frameworks/extra-cmake-modules.git",
+                    "commit": "5e732414679bf7c0ce0fc2b6be62b8791d5895db"
+                }
+            ],
+            "cleanup": [
+                "*"
             ]
         },
         {
@@ -103,7 +122,7 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/frameworks/kdbusaddons.git",
-                    "commit": "5d379a10efdc91f604b74ae4bdaaef735ace8dc5"
+                    "commit": "514ee21178e11998448abe2b7b655e5628bc456a"
                 }
             ],
             "x-comment": "Keep until the runtime includes argument-less launch-directory forwarding: https://invent.kde.org/frameworks/kdbusaddons/-/merge_requests/75"
@@ -125,7 +144,7 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/frameworks/kirigami.git",
-                    "commit": "d8d0551bbe2691b89625ee015d217600589c76eb"
+                    "commit": "39c8afacd9baaf3c211904ba21f252c493e784d6"
                 }
             ],
             "x-comment": "Keep until the runtime includes PageRow shortcut handling for terminal applications: https://invent.kde.org/frameworks/kirigami/-/merge_requests/2234"
@@ -147,10 +166,10 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/libraries/kirigami-app-components.git",
-                    "commit": "486242b2b3c4854a5cf5a71f433deb0ec6157f2f"
+                    "commit": "0e49a92d4785829da2cfb76e555ac3a449c9256e"
                 }
             ],
-            "x-comment": "The runtime version predates action dispatch to the owning window: https://invent.kde.org/libraries/kirigami-app-components/-/commit/d95f15eb7e8e122cae343a4a39f022f9884c4571"
+            "x-comment": "Keep until the runtime includes per-window action dispatch and standard-shortcut assignment: https://invent.kde.org/libraries/kirigami-app-components/-/merge_requests/33"
         },
         {
             "name": "union",
@@ -170,7 +189,7 @@
                 {
                     "type": "git",
                     "url": "https://invent.kde.org/plasma/union.git",
-                    "commit": "66dec928db8f89df2d553a3af82f56a86f8ab3a9"
+                    "commit": "9ee2541004200eed7c21401e822ae56827d0b84d"
                 }
             ],
             "x-comment": "The runtime version misplaces long tab titles and close buttons. Keep this upstream revision until the runtime includes the fixes."
@@ -186,13 +205,14 @@
                 "-DBUILD_TESTING=OFF"
             ],
             "post-install": [
-                "install -Dm644 ../LICENSES/* -t /app/share/licenses/org.kde.kwi/kwi"
+                "install -Dm644 ../LICENSES/* -t /app/share/licenses/org.kde.kwi/kwi",
+                "install -Dm644 ../data/packaging/flatpak/.flatpak-fontconfig.conf /app/etc/fonts/local.conf"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/kwi/0.1.0/kwi-0.1.0.tar.xz",
-                    "sha256": "64296e3eff3b51b1c0fdcd0d25b2441b205372a17330f3ade7a7e613b49806a7"
+                    "url": "https://download.kde.org/stable/kwi/0.2.0/kwi-0.2.0.tar.xz",
+                    "sha256": "cf7e7f852c78aff76d55a650649362e4983b7457e04c5fcb085aecc580a7aec6"
                 }
             ]
         }
